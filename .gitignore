@@ -1,0 +1,46 @@
+__pycache__/
+venv/
+env/
+ENV/
+.venv/
+.env/
+.conda/
+
+
+# Modèles entraînés 
+checkpoints/
+*.pth
+*.pt
+*.pkl
+*.h5
+*.hdf5
+wandb/
+.neptune/
+
+# Datasets 
+
+data/raw_blend/
+data/raw_blend2/
+data/pointclouds_npz/
+data/pointclouds3features_npz/
+
+.vscode/
+
+
+# Fichiers temporaires Blender
+*.blend1
+*.blend2
+*.tmp
+blender_*.crash
+
+# Fichiers temporaires
+# -------------------
+temp/
+tmp/
+cache/
+.cache/
+
+
+
+
+
