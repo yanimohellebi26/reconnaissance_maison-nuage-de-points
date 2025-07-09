@@ -87,34 +87,6 @@ Scripts d'entraînement et d'évaluation pour chaque modèle :
 - `train.py` : Entraînement avec sauvegarde du meilleur modèle
 - `evaluate_pointnet2.py` : Évaluation complète avec métriques IoU
 
-###  **Data** (`/data/`)
-
-Structure du dataset :
-
-```
-data/
-├── raw_blend/              # Fichiers Blender générés (100 maisons)
-├── raw_blend2/             # Version alternative
-├── pointclouds_npz/        # Dataset principal (2 classes)
-│   ├── train/              # 70% - Entraînement
-│   ├── val/                # 15% - Validation
-│   └── test/               # 15% - Test
-├── pointclouds3features_npz/  # Dataset avancé (3 classes)
-└── visualisations/         # Rendus et captures
-```
-
-###  **Checkpoints** (`/checkpoints/`)
-
-Modèles entraînés sauvegardés :
-
-```
-checkpoints/
-├── run_pointnet/           # Modèles PointNet (epochs 1-66+)
-├── run_pointnet2/          # Modèles PointNet++
-├── run_01/                 # Expérimentations précédentes
-└── run_02/
-```
-
 ##  Utilisation
 
 ### 1. Génération du Dataset
