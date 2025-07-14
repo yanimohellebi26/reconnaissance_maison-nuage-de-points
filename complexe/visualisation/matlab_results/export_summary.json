@@ -1,0 +1,111 @@
+{
+  "total_samples": 5,
+  "average_accuracy": 0.68515625,
+  "model_info": {
+    "model_path": "/home/yani/Projets/IA/reconnaissance_maison/complexe/entrainement/checkpoints_4classes/best_model.pth",
+    "num_classes": 4,
+    "num_points": 2048
+  },
+  "samples": [
+    {
+      "sample_id": 0,
+      "accuracy": 0.65625,
+      "mat_file": "./matlab_results/pointnet_result_000.mat",
+      "preview_file": "./matlab_results/preview_sample_000.png",
+      "class_distribution": {
+        "true": {
+          "0": 681,
+          "1": 194,
+          "2": 232,
+          "3": 941
+        },
+        "pred": {
+          "0": 335,
+          "1": 257,
+          "2": 552,
+          "3": 904
+        }
+      }
+    },
+    {
+      "sample_id": 1,
+      "accuracy": 0.67333984375,
+      "mat_file": "./matlab_results/pointnet_result_001.mat",
+      "preview_file": "./matlab_results/preview_sample_001.png",
+      "class_distribution": {
+        "true": {
+          "0": 703,
+          "1": 190,
+          "2": 223,
+          "3": 932
+        },
+        "pred": {
+          "0": 548,
+          "1": 213,
+          "2": 240,
+          "3": 1047
+        }
+      }
+    },
+    {
+      "sample_id": 2,
+      "accuracy": 0.68212890625,
+      "mat_file": "./matlab_results/pointnet_result_002.mat",
+      "preview_file": "./matlab_results/preview_sample_002.png",
+      "class_distribution": {
+        "true": {
+          "0": 768,
+          "1": 182,
+          "2": 203,
+          "3": 895
+        },
+        "pred": {
+          "0": 502,
+          "1": 200,
+          "2": 387,
+          "3": 959
+        }
+      }
+    },
+    {
+      "sample_id": 3,
+      "accuracy": 0.72705078125,
+      "mat_file": "./matlab_results/pointnet_result_003.mat",
+      "preview_file": "./matlab_results/preview_sample_003.png",
+      "class_distribution": {
+        "true": {
+          "0": 651,
+          "1": 199,
+          "2": 207,
+          "3": 991
+        },
+        "pred": {
+          "0": 402,
+          "1": 249,
+          "2": 352,
+          "3": 1045
+        }
+      }
+    },
+    {
+      "sample_id": 4,
+      "accuracy": 0.68701171875,
+      "mat_file": "./matlab_results/pointnet_result_004.mat",
+      "preview_file": "./matlab_results/preview_sample_004.png",
+      "class_distribution": {
+        "true": {
+          "0": 781,
+          "1": 182,
+          "2": 203,
+          "3": 882
+        },
+        "pred": {
+          "0": 490,
+          "1": 225,
+          "2": 397,
+          "3": 936
+        }
+      }
+    }
+  ]
+}

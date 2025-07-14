@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Blender
+*.blend1
+*.blend2
+
+# Logs
+*.log
+logs_*/
+
+# Checkpoints
+checkpoints/
+checkpoints_*/
+
+# Dataset
+*.npz
+dataset_metadata.json
+data/
+# Environment
+.env
+venv/
+
+# Miscellaneous
+*.swp
+.DS_Store
+Thumbs.db
