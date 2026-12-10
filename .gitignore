@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environnements virtuels et secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Poids de modèles et checkpoints (jamais versionnés)
+checkpoints/
+checkpoints_*/
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.hdf5
+*.onnx
+
+# Données brutes et intermédiaires (régénérables avec Blender)
+simple/data/*
+!simple/data/visualisations/
+complexe/data/
+*.blend
+*.blend1
+*.blend2
+*.pkl
+blender_*.crash
+
+# Journaux d'entraînement
+runs/
+logs/
+logs_*/
+wandb/
+*.log
+
+# Divers
+tmp/
+temp/
+.cache/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
