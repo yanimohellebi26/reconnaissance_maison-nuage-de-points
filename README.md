@@ -12,7 +12,27 @@ indique pour chaque point s'il appartient à un **mur**, une **porte**, une
 Projet réalisé pendant un stage sur la reconnaissance de formes architecturales
 par apprentissage profond.
 
+<p align="center">
+  <img src="docs/images/maison_complexe.gif" alt="Nuage de points d'une maison du jeu complexe tournant sur lui-même, coloré par classe : mur, toit, porte, fenêtre" width="360">
+</p>
+
+*Ce que le modèle doit apprendre : une maison du jeu `complexe`, 2 048 points
+colorés selon leur classe réelle (données d'entrée, pas une prédiction).*
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A["Blender (bpy)<br/>maisons procédurales"] -->|.blend| B["Échantillonnage<br/>des surfaces"]
+    B -->|"points + label<br/>par point"| C["data/*.npz<br/>(versionnés)"]
+    C --> D["PointNet /<br/>PointNet++"]
+    D --> E["Label de chaque point :<br/>mur, porte, fenêtre, toit"]
+    E --> F["Précision, IoU par classe,<br/>matrice de confusion, figures"]
+```
+
 ## Les deux jeux de données
+
+![Une maison de chaque jeu, colorée par classe réelle](docs/images/apercu_jeux.png)
 
 | | `simple` | `complexe` |
 |---|---|---|
@@ -156,7 +176,8 @@ maison3d/                 paquet Python
 ├── evaluate.py           python -m maison3d.evaluate
 └── predict.py            python -m maison3d.predict
 data/                     jeux compacts simple.npz et complexe.npz
-scripts/                  export des données, benchmark, tableau de résultats
+scripts/                  export des données, figures du README, benchmark, tableau de résultats
+docs/images/              figures du README (python scripts/make_figures.py)
 tests/                    tests pytest (lancés par la CI)
 simple/generation/        génération Blender du jeu simple
 complexe/                 génération Blender, préparation et visualisation MATLAB du jeu complexe

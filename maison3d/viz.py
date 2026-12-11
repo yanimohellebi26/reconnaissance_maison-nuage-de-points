@@ -16,7 +16,7 @@ import numpy as np  # noqa: E402
 from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402
 
 CLASS_COLORS = {
-    "mur": "#b4b4b4",
+    "mur": "#a0a0a0",
     "fenêtre": "#257de0",
     "porte": "#f47230",
     "toit": "#00b894",
@@ -34,7 +34,7 @@ def class_colors(class_names):
     return [CLASS_COLORS.get(name) or next(fallback) for name in class_names]
 
 
-def _style_3d(ax, points, title):
+def style_3d(ax, points, title):
     ax.set_title(title, color=INK, fontsize=11)
     ax.set_axis_off()
     # Même échelle sur les trois axes : la maison n'est pas déformée.
@@ -52,7 +52,7 @@ def scatter_classes(ax, points, labels, class_names, size=3.0):
         mask = labels == label
         if not mask.any():
             continue
-        alpha = 0.35 if class_names[label] == "mur" else 0.9
+        alpha = 0.5 if class_names[label] == "mur" else 0.9
         ax.scatter(
             *points[mask].T,
             s=size,
@@ -87,9 +87,9 @@ def save_cloud(points, labels, class_names, path, title=""):
     fig = plt.figure(figsize=(5, 5))
     ax = fig.add_subplot(projection="3d")
     scatter_classes(ax, points, labels, class_names)
-    _style_3d(ax, points, title)
+    style_3d(ax, points, title)
     _legend(fig, class_names)
-    _save(fig, path)
+    save_figure(fig, path)
 
 
 def save_comparison(points, truth, pred, class_names, path, title=""):
@@ -99,16 +99,16 @@ def save_comparison(points, truth, pred, class_names, path, title=""):
     for i, (name, labels) in enumerate(panels, start=1):
         ax = fig.add_subplot(1, 3, i, projection="3d")
         scatter_classes(ax, points, labels, class_names)
-        _style_3d(ax, points, name)
+        style_3d(ax, points, name)
     ax = fig.add_subplot(1, 3, 3, projection="3d")
     wrong = truth != pred
     ax.scatter(*points[~wrong].T, s=3, c=CORRECT_COLOR, alpha=0.4, linewidths=0, depthshade=False)
     ax.scatter(*points[wrong].T, s=4, c=ERROR_COLOR, alpha=0.9, linewidths=0, depthshade=False)
-    _style_3d(ax, points, f"Erreurs ({wrong.mean():.1%} des points)")
+    style_3d(ax, points, f"Erreurs ({wrong.mean():.1%} des points)")
     if title:
         fig.suptitle(title, color=INK)
     _legend(fig, class_names, extra=[("bien classé", CORRECT_COLOR), ("erreur", ERROR_COLOR)])
-    _save(fig, path)
+    save_figure(fig, path)
 
 
 def save_confusion(cm, class_names, path, title="Matrice de confusion (normalisée par ligne)"):
@@ -138,7 +138,7 @@ def save_confusion(cm, class_names, path, title="Matrice de confusion (normalis�
     ax.set_title(title, color=INK, fontsize=11)
     for spine in ax.spines.values():
         spine.set_visible(False)
-    _save(fig, path)
+    save_figure(fig, path)
 
 
 def save_history(history, path):
@@ -165,7 +165,7 @@ def save_history(history, path):
         ax.grid(alpha=0.25)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
-    _save(fig, path)
+    save_figure(fig, path)
 
 
 def save_rotating_gif(points, label_sets, class_names, path, titles=None, frames=36, fps=12):
@@ -180,7 +180,7 @@ def save_rotating_gif(points, label_sets, class_names, path, titles=None, frames
     for i, (labels, title) in enumerate(zip(label_sets, titles, strict=True), start=1):
         ax = fig.add_subplot(1, n_views, i, projection="3d")
         scatter_classes(ax, points, labels, class_names, size=4)
-        _style_3d(ax, points, title)
+        style_3d(ax, points, title)
         axes.append(ax)
     _legend(fig, class_names)
     fig.subplots_adjust(left=0, right=1, top=0.92, bottom=0.08, wspace=0)
@@ -197,7 +197,7 @@ def save_rotating_gif(points, label_sets, class_names, path, titles=None, frames
     plt.close(fig)
 
 
-def _save(fig, path):
+def save_figure(fig, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=120, bbox_inches="tight", facecolor="white")
