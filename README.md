@@ -20,6 +20,16 @@ par apprentissage profond.
 *Ce que le modèle doit apprendre : une maison du jeu `complexe`, 2 048 points
 colorés selon leur classe réelle (données d'entrée, pas une prédiction).*
 
+## Démo sans installation
+
+Le notebook [`notebooks/demo_colab.ipynb`](notebooks/demo_colab.ipynb) s'ouvre
+dans Google Colab : il entraîne PointNet++ sur le GPU gratuit de Colab, évalue
+le modèle sur les maisons de test et affiche la matrice de confusion, les
+prédictions et une animation vérité / prédiction. *Exécution > Modifier le type
+d'exécution > GPU*, puis *Tout exécuter*.
+
+[![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb)
+
 ## Pipeline
 
 ```mermaid
@@ -179,6 +189,7 @@ maison3d/                 paquet Python
 data/                     jeux compacts simple.npz et complexe.npz
 scripts/                  export des données, figures du README, benchmark, tableau de résultats
 docs/images/              figures du README (python scripts/make_figures.py)
+notebooks/demo_colab.ipynb  démo Colab : entraînement, évaluation, prédictions
 tests/                    tests pytest (lancés par la CI)
 simple/generation/        génération Blender du jeu simple
 complexe/                 génération Blender, préparation et visualisation MATLAB du jeu complexe
