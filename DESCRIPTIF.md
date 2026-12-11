@@ -2,20 +2,20 @@
 
 ## Description
 
-A deep learning pipeline that learns to recognise different architectural house styles from raw 3D point cloud data — no images, no textures, just clouds of XYZ coordinates. The system is trained on procedurally generated 3D house models and evaluated on held-out examples it has never seen.
+Point-wise semantic segmentation of 3D houses: given a raw point cloud (XYZ coordinates only — no images, no colours), the model labels every point as wall, door, window or roof. Houses are generated procedurally with Blender, sampled into labelled point clouds, and learned by PointNet and PointNet++ in PyTorch.
 
 ## What it brings
 
-3D scene understanding is a core challenge in autonomous navigation, urban planning, and building inspection. Training on synthetic procedural data makes the approach reproducible without requiring expensive real-world 3D scan datasets. The project demonstrates that PointNet-family architectures can generalise from clean synthetic geometry to recognise meaningful structural patterns.
+3D scene understanding is a core challenge in building inspection, BIM and indoor robotics. Training on synthetic procedural data makes the approach reproducible without expensive real-world scans. The repository ships both datasets in a compact form, so training and evaluation run without Blender.
 
 ## How it works
 
-A Python generator creates diverse 3D house geometries (standard, complex, Italian-style) and exports them as point cloud arrays. PointNet and PointNet++ models are then trained on these arrays using PyTorch — they process each point independently and aggregate global shape features via symmetric functions, making them invariant to point ordering. Results are visualised using Matplotlib and optionally exported to MATLAB `.mat` format for further analysis.
+Blender scripts generate two datasets: `simple` (100 houses, 3 classes: wall, door, window) and `complexe` (185 Italian-style houses, 4 classes: wall, roof, door, window). Surfaces are sampled into ~2,048 labelled points per house. PointNet and PointNet++ (rewritten in pure PyTorch, no CUDA extension) are trained with `python -m maison3d.train`, evaluated with `python -m maison3d.evaluate` (accuracy, per-class IoU, confusion matrix, figures) and applied to new clouds with `python -m maison3d.predict`.
 
 ## Status
 
-✅ Pipeline complete — training, evaluation, and visualisation all functional.
+Training, evaluation and inference commands are tested (pytest + GitHub Actions). Benchmark metrics for the current version have not been published yet.
 
 ## Tech Stack
 
-`Python` · `PyTorch` · `PointNet` · `PointNet++` · `NumPy` · `Matplotlib`
+`Python` · `PyTorch` · `PointNet` · `PointNet++` · `NumPy` · `Matplotlib` · `Blender`
