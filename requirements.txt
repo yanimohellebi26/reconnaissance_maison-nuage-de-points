@@ -1,0 +1,10 @@
+# Entraînement, évaluation et inférence (python -m maison3d.train / evaluate / predict).
+# PyTorch : la version CPU suffit pour l'inférence ; voir https://pytorch.org pour CUDA.
+torch>=2.0
+numpy>=1.24
+matplotlib>=3.7
+pillow>=9.0
+
+# La génération des maisons (simple/generation, complexe/generemaison) et la
+# conversion en nuages de points s'exécutent dans Blender (module bpy fourni par
+# Blender), pas dans cet environnement.

@@ -42,6 +42,9 @@ logs_*/
 wandb/
 *.log
 
+# Outils installés localement (ruff…)
+.tools/
+
 # Divers
 tmp/
 temp/
