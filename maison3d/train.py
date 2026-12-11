@@ -18,7 +18,13 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
-from maison3d.data import PointCloudDataset, class_weights, load_split, resolve_dataset
+from maison3d.data import (
+    DATASETS,
+    PointCloudDataset,
+    class_weights,
+    load_split,
+    resolve_dataset,
+)
 from maison3d.engine import evaluate_loader, save_checkpoint, select_device, set_seed
 from maison3d.metrics import summarize
 from maison3d.models import MODELS, build_model
@@ -52,7 +58,10 @@ def train(args):
     val_split = load_split(data_path, "val").subset(args.limit)
     class_names = train_split.class_names
     num_classes = len(class_names)
-    dataset_name = args.dataset if args.dataset in ("simple", "complexe") else data_path.stem
+    known = args.dataset in DATASETS
+    dataset_name = args.dataset if known else data_path.stem
+    # Ce que l'évaluation devra relire : le nom court, ou le chemin absolu d'un autre fichier.
+    dataset_ref = args.dataset if known else str(data_path.resolve())
     out = args.out or Path("runs") / f"{dataset_name}-{args.model}"
     out.mkdir(parents=True, exist_ok=True)
 
@@ -77,7 +86,7 @@ def train(args):
 
     config = {
         "model": args.model,
-        "dataset": dataset_name,
+        "dataset": dataset_ref,
         "class_names": class_names,
         "num_points": args.num_points,
         "epochs": args.epochs,

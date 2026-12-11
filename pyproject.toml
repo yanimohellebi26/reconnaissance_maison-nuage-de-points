@@ -23,6 +23,9 @@ ignore = [
     "N806", # noms en majuscules dans les formules (B, N)
 ]
 
+[tool.ruff.lint.isort]
+known-first-party = ["maison3d"]
+
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "N802"]
 
