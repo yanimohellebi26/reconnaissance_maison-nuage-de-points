@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points/actions/workflows/ci.yml)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb)
+
+**Démo :** <https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb>
+(notebook Colab, rien à installer)
 
 Segmentation sémantique **point par point** de maisons en 3D : à partir d'un nuage
 de points brut (coordonnées x, y, z uniquement, sans couleur ni image), le modèle
