@@ -1,5 +1,7 @@
 # Reconnaissance de Maisons — Nuages de Points 3D
 
+[![CI](https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points/actions/workflows/ci.yml)
+
 Projet de **reconnaissance de formes architecturales** (maisons) à partir de **nuages de points 3D** en utilisant les réseaux **PointNet** et **PointNet++**.
 
 ## Fonctionnalités
