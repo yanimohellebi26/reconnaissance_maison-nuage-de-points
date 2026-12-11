@@ -3,6 +3,7 @@ name = "maison3d"
 version = "1.0.0"
 description = "Segmentation sémantique de maisons synthétiques en nuages de points 3D (PointNet, PointNet++)"
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = ["torch>=2.0", "numpy>=1.24", "matplotlib>=3.7", "pillow>=9.0"]
 

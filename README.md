@@ -1,6 +1,7 @@
 # Reconnaissance de maisons — segmentation de nuages de points 3D
 
 [![CI](https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points/actions/workflows/ci.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 Segmentation sémantique **point par point** de maisons en 3D : à partir d'un nuage
 de points brut (coordonnées x, y, z uniquement, sans couleur ni image), le modèle
@@ -197,3 +198,7 @@ La CI GitHub Actions lance aussi un entraînement de deux époques et une
 ## Technologies
 
 Python · PyTorch · NumPy · Matplotlib · Blender (bpy) · pytest · GitHub Actions
+
+## Licence
+
+[MIT](LICENSE).
