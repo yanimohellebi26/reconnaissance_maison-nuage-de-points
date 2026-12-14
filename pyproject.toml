@@ -1,0 +1,37 @@
+[project]
+name = "maison3d"
+version = "1.0.0"
+description = "Segmentation sémantique de maisons synthétiques en nuages de points 3D (PointNet, PointNet++)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["torch>=2.0", "numpy>=1.24", "matplotlib>=3.7", "pillow>=9.0"]
+
+[tool.setuptools]
+packages = ["maison3d", "maison3d.models"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# Scripts Blender historiques (module bpy, exécutés dans Blender) : hors du périmètre du lint.
+extend-exclude = ["simple", "complexe", ".tools", "tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "N"]
+ignore = [
+    "S101", # assert dans les tests
+    "N812", # import torch.nn.functional as F
+    "N806", # noms en majuscules dans les formules (B, N)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["maison3d"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "N802"]
+# Colab : git clone / pip install, puis imports après la mise en place du dossier.
+"**/notebooks/*.ipynb" = ["S603", "S607", "E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

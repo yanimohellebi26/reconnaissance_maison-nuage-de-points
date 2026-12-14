@@ -1,42 +1,39 @@
 # 3D House Recognition from Point Clouds
 
 ## Tagline
-Deep learning pipeline recognizing architectural house styles from raw 3D point cloud data using PointNet/PointNet++.
+Point-wise segmentation of 3D houses (walls, doors, windows, roof) from raw point clouds with PointNet and PointNet++.
 
 ## Description
-A deep learning pipeline that classifies architectural house styles from raw 3D point cloud data using PointNet and PointNet++ architectures. Includes procedural 3D house generation (standard, complex, Italian-style variants), full training pipeline from data generation through evaluation, and MATLAB visualization support.
+A deep learning pipeline that labels every point of a 3D house point cloud as wall, door, window or roof. Includes procedural 3D house generation with Blender (simple and Italian-style variants), two versioned datasets, and train / evaluate / predict commands for PointNet and PointNet++.
 
 ## Motivation
-Demonstrating that PointNet architectures can generalize from synthetic geometry to recognize structural patterns — relevant to autonomous navigation, urban planning, and 3D scene understanding.
+Showing that PointNet-family architectures can learn architectural structure from synthetic geometry — relevant to BIM, building inspection, indoor robotics and 3D scene understanding.
 
 ## Tech Stack
 - **Language**: Python
-- **AI/ML**: PyTorch, PointNet, PointNet++
-- **Data**: NumPy, procedural 3D generation
-- **Visualization**: Matplotlib, MATLAB (.mat export)
+- **AI/ML**: PyTorch, PointNet, PointNet++ (pure PyTorch, no CUDA extension)
+- **Data**: Blender (bpy) procedural generation, NumPy
+- **Visualization**: Matplotlib (3D scatter, confusion matrix, GIF)
+- **Quality**: pytest, ruff, GitHub Actions
 
 ## Key Features
-- Procedural 3D house generation (standard, complex, Italian-style variants)
-- PointNet and PointNet++ model training on point cloud arrays
-- Full pipeline: data generation → preparation → training → evaluation → visualization
-- Simple and complex experiment configurations
-- Export to `.npz` format and MATLAB visualization support
+- Procedural 3D house generation in Blender (rectangular, L, U plans; Italian villas, townhouses, farmhouses, palazzi)
+- Two datasets shipped in compact form: `simple` (3 classes) and `complexe` (4 classes)
+- PointNet and PointNet++ for point-wise segmentation
+- `python -m maison3d.train / evaluate / predict` with per-class IoU and confusion matrix
+- Tests and CI
 
 ## Skills Demonstrated
 - 3D deep learning (PointNet, PointNet++)
-- Point cloud processing and classification
+- Point cloud processing and semantic segmentation
 - Procedural data generation for ML training
-- PyTorch model development and training
-- Research methodology (experiment design, evaluation)
+- PyTorch model development, testing and CI
 
 ## Category
-`AI/ML` · `3D Computer Vision` · `Deep Learning` · `Research`
+`AI/ML` · `3D Computer Vision` · `Deep Learning`
 
 ## Status
-Complete
-
-## Complexity
-⭐⭐⭐⭐⭐ Advanced
+Pipeline tested; benchmark metrics not yet published.
 
 ## Links
 - GitHub: https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points

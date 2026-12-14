@@ -1,9 +1,17 @@
+"""PointNet pour la segmentation sémantique de nuages de points.
+
+Qi et al., « PointNet: Deep Learning on Point Sets for 3D Classification and
+Segmentation », CVPR 2017. Entrée : ``(B, N, 3)`` ; sortie : logits ``(B, N, C)``.
+"""
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 
 class TNet(nn.Module):
+    """Réseau d'alignement : prédit une matrice ``k x k`` appliquée aux points."""
+
     def __init__(self, k=3):
         super().__init__()
         self.k = k
@@ -32,14 +40,17 @@ class TNet(nn.Module):
         x = F.relu(self.bn5(self.fc2(x)))
         x = self.fc3(x)
 
-        id_matrix = torch.eye(self.k).to(x.device).view(1, self.k * self.k).repeat(batch_size, 1)
-        x = x + id_matrix
+        identity = torch.eye(self.k, device=x.device).view(1, self.k * self.k)
+        x = x + identity.repeat(batch_size, 1)
         return x.view(-1, self.k, self.k)
 
 
 class PointNetSeg(nn.Module):
-    def __init__(self, num_classes=2):
+    """PointNet de segmentation : caractéristiques locales + vecteur global."""
+
+    def __init__(self, num_classes=3):
         super().__init__()
+        self.num_classes = num_classes
         self.input_transform = TNet(k=3)
 
         self.conv1 = nn.Conv1d(3, 64, 1)
@@ -59,27 +70,25 @@ class PointNetSeg(nn.Module):
         self.bn6 = nn.BatchNorm1d(128)
 
     def forward(self, x):
-        B, N, _ = x.size()
+        _, n_points, _ = x.size()
         x = x.transpose(2, 1)  # (B, 3, N)
 
         trans = self.input_transform(x)  # (B, 3, 3)
-        x = x.transpose(2, 1)
-        x = torch.bmm(x, trans)  # (B, N, 3)
+        x = torch.bmm(x.transpose(2, 1), trans)  # (B, N, 3)
         x = x.transpose(2, 1)
 
         x1 = F.relu(self.bn1(self.conv1(x)))  # (B, 64, N)
         x2 = F.relu(self.bn2(self.conv2(x1)))  # (B, 128, N)
-        x3 = self.bn3(self.conv3(x2))         # (B, 1024, N)
+        x3 = self.bn3(self.conv3(x2))  # (B, 1024, N)
 
         global_feat = torch.max(x3, 2, keepdim=True)[0]  # (B, 1024, 1)
-        global_feat = global_feat.repeat(1, 1, N)        # (B, 1024, N)
+        global_feat = global_feat.repeat(1, 1, n_points)  # (B, 1024, N)
 
-        concat_feat = torch.cat([x1, global_feat], 1)    # (B, 1088, N)
+        concat_feat = torch.cat([x1, global_feat], 1)  # (B, 1088, N)
 
         x = F.relu(self.bn4(self.fcn1(concat_feat)))
         x = F.relu(self.bn5(self.fcn2(x)))
         x = F.relu(self.bn6(self.fcn3(x)))
         x = self.fcn4(x)  # (B, num_classes, N)
 
-        x = x.transpose(2, 1).contiguous()  # (B, N, num_classes)
-        return x
+        return x.transpose(2, 1).contiguous()  # (B, N, num_classes)
