@@ -5,7 +5,8 @@ Exemple ::
     python -m maison3d.evaluate --checkpoint runs/simple-pointnet2/best.pt --split test
 
 Sorties dans ``--out`` (par défaut ``<dossier du checkpoint>/eval-<split>``) :
-``metrics.json`` (précision, mIoU, IoU par classe, matrice de confusion),
+``metrics.json`` (précision, mIoU, IoU par classe, matrice de confusion, détail
+par nuage), ``predictions.npz`` (points, labels et prédictions de chaque nuage),
 ``confusion.png``, ``sample_*.png`` (vérité / prédiction / erreurs) et, avec
 ``--gif``, ``prediction.gif``.
 
@@ -17,12 +18,13 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
 from maison3d.data import PointCloudDataset, load_split, resolve_dataset
-from maison3d.engine import evaluate_loader, load_checkpoint, select_device
-from maison3d.metrics import summarize
+from maison3d.engine import load_checkpoint, select_device
+from maison3d.metrics import summarize_clouds
 
 
 def parse_args(argv=None):
@@ -42,6 +44,16 @@ def parse_args(argv=None):
     return parser.parse_args(argv)
 
 
+@torch.no_grad()
+def predict_split(model, data, device, batch_size):
+    """Points, labels et prédictions de tous les nuages : tableaux ``(nuages, points[, 3])``."""
+    batches = []
+    for points, labels in DataLoader(data, batch_size=batch_size):
+        preds = model(points.to(device)).argmax(dim=-1).cpu()
+        batches.append((points.numpy(), labels.numpy(), preds.numpy()))
+    return tuple(np.concatenate(arrays) for arrays in zip(*batches, strict=True))
+
+
 def evaluate(args):
     from maison3d import viz  # matplotlib n'est chargé que pour l'évaluation
 
@@ -56,8 +68,7 @@ def evaluate(args):
     out.mkdir(parents=True, exist_ok=True)
 
     data = PointCloudDataset(split, config["num_points"], augment=False, seed=args.seed)
-    loader = DataLoader(data, batch_size=args.batch_size)
-    cm, _ = evaluate_loader(model, loader, device, len(class_names))
+    points, labels, preds = predict_split(model, data, device, args.batch_size)
     metrics = {
         "checkpoint": str(args.checkpoint),
         "model": config["model"],
@@ -66,27 +77,33 @@ def evaluate(args):
         "clouds": len(split),
         "num_points": config["num_points"],
         "seed": args.seed,
-        **summarize(cm, class_names),
+        "train_seed": config.get("seed"),
+        "epochs": config.get("epochs"),
+        "best_epoch": config.get("best_epoch"),
+        **summarize_clouds(labels, preds, class_names, split.names),
     }
-    (out / "metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False))
-    viz.save_confusion(cm, class_names, out / "confusion.png")
-
-    with torch.no_grad():
-        for i in range(min(args.figures, len(data))):
-            points, labels = data[i]
-            pred = model(points.unsqueeze(0).to(device)).argmax(-1).squeeze(0).cpu().numpy()
-            points, labels = points.numpy(), labels.numpy()
-            viz.save_comparison(
-                points, labels, pred, class_names, out / f"sample_{i:03d}.png", title=split.names[i]
-            )
-            if args.gif and i == 0:
-                viz.save_rotating_gif(
-                    points,
-                    [labels, pred],
-                    class_names,
-                    out / "prediction.gif",
-                    titles=["Vérité terrain", "Prédiction"],
-                )
+    text = json.dumps(metrics, indent=2, ensure_ascii=False) + "\n"
+    (out / "metrics.json").write_text(text, encoding="utf-8")
+    np.savez_compressed(
+        out / "predictions.npz",
+        class_names=np.array(class_names, dtype=str),
+        names=np.array(split.names, dtype=str),
+        points=points.astype(np.float16),  # pour l'affichage : trois décimales suffisent
+        labels=labels.astype(np.uint8),
+        predictions=preds.astype(np.uint8),
+    )
+    viz.save_confusion(np.asarray(metrics["confusion_matrix"]), class_names, out / "confusion.png")
+    for i in range(min(args.figures, len(split))):
+        path = out / f"sample_{i:03d}.png"
+        viz.save_comparison(points[i], labels[i], preds[i], class_names, path, title=split.names[i])
+    if args.gif:
+        viz.save_rotating_gif(
+            points[0],
+            [labels[0], preds[0]],
+            class_names,
+            out / "prediction.gif",
+            titles=["Vérité terrain", "Prédiction"],
+        )
 
     iou = ", ".join(
         f"{name} {value:.3f}" if value is not None else f"{name} —"

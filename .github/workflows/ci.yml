@@ -49,3 +49,15 @@ jobs:
           python -m maison3d.train --dataset simple --model pointnet2 --epochs 2 \
             --limit 8 --num-points 1024 --device cpu --out runs/ci
           python -m maison3d.evaluate --checkpoint runs/ci/best.pt --limit 4 --figures 1
+      - name: Script de benchmark (1 époque, 2 maisons, 2 graines, sans toucher aux résultats)
+        env:
+          EPOCHS: "1"
+          LIMIT: "2"
+          SEEDS: "0 1"
+          DEVICE: cpu
+          RUNS: tmp/runs
+          RESULTS: tmp/results
+          README: ""
+        run: |
+          bash scripts/benchmark.sh
+          git diff --exit-code

@@ -1,0 +1,369 @@
+{
+  "model": "majorite",
+  "dataset": "complexe",
+  "split": "test",
+  "clouds": 29,
+  "num_points": 2048,
+  "seed": 0,
+  "accuracy": 0.44342672413793105,
+  "mean_iou": 0.11085668103448276,
+  "iou": {
+    "mur": 0.0,
+    "toit": 0.0,
+    "porte": 0.0,
+    "fenêtre": 0.44342672413793105
+  },
+  "support": {
+    "mur": 20521,
+    "toit": 5725,
+    "porte": 6810,
+    "fenêtre": 26336
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      20521
+    ],
+    [
+      0,
+      0,
+      0,
+      5725
+    ],
+    [
+      0,
+      0,
+      0,
+      6810
+    ],
+    [
+      0,
+      0,
+      0,
+      26336
+    ]
+  ],
+  "per_cloud": [
+    {
+      "name": "italian_house_002_farmhouse",
+      "accuracy": 0.4365234375,
+      "mean_iou": 0.109130859375,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.4365234375
+      }
+    },
+    {
+      "name": "italian_house_006_villa",
+      "accuracy": 0.42626953125,
+      "mean_iou": 0.1065673828125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.42626953125
+      }
+    },
+    {
+      "name": "italian_house_009_townhouse",
+      "accuracy": 0.466796875,
+      "mean_iou": 0.11669921875,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.466796875
+      }
+    },
+    {
+      "name": "italian_house_013_townhouse",
+      "accuracy": 0.42578125,
+      "mean_iou": 0.1064453125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.42578125
+      }
+    },
+    {
+      "name": "italian_house_023_palazzo",
+      "accuracy": 0.44091796875,
+      "mean_iou": 0.1102294921875,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.44091796875
+      }
+    },
+    {
+      "name": "italian_house_024_townhouse",
+      "accuracy": 0.447265625,
+      "mean_iou": 0.11181640625,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.447265625
+      }
+    },
+    {
+      "name": "italian_house_025_villa",
+      "accuracy": 0.4091796875,
+      "mean_iou": 0.102294921875,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.4091796875
+      }
+    },
+    {
+      "name": "italian_house_028_farmhouse",
+      "accuracy": 0.42724609375,
+      "mean_iou": 0.1068115234375,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.42724609375
+      }
+    },
+    {
+      "name": "italian_house_030_villa",
+      "accuracy": 0.4501953125,
+      "mean_iou": 0.112548828125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.4501953125
+      }
+    },
+    {
+      "name": "italian_house_035_palazzo",
+      "accuracy": 0.46533203125,
+      "mean_iou": 0.1163330078125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.46533203125
+      }
+    },
+    {
+      "name": "italian_house_035_townhouse",
+      "accuracy": 0.48388671875,
+      "mean_iou": 0.1209716796875,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.48388671875
+      }
+    },
+    {
+      "name": "italian_house_037_villa",
+      "accuracy": 0.423828125,
+      "mean_iou": 0.10595703125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.423828125
+      }
+    },
+    {
+      "name": "italian_house_040_villa",
+      "accuracy": 0.43701171875,
+      "mean_iou": 0.1092529296875,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.43701171875
+      }
+    },
+    {
+      "name": "italian_house_042_palazzo",
+      "accuracy": 0.447265625,
+      "mean_iou": 0.11181640625,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.447265625
+      }
+    },
+    {
+      "name": "italian_house_044_townhouse",
+      "accuracy": 0.4599609375,
+      "mean_iou": 0.114990234375,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.4599609375
+      }
+    },
+    {
+      "name": "italian_house_045_villa",
+      "accuracy": 0.4306640625,
+      "mean_iou": 0.107666015625,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.4306640625
+      }
+    },
+    {
+      "name": "italian_house_046_farmhouse",
+      "accuracy": 0.47607421875,
+      "mean_iou": 0.1190185546875,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.47607421875
+      }
+    },
+    {
+      "name": "italian_house_067_villa",
+      "accuracy": 0.44384765625,
+      "mean_iou": 0.1109619140625,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.44384765625
+      }
+    },
+    {
+      "name": "italian_house_069_townhouse",
+      "accuracy": 0.46533203125,
+      "mean_iou": 0.1163330078125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.46533203125
+      }
+    },
+    {
+      "name": "italian_house_076_townhouse",
+      "accuracy": 0.4541015625,
+      "mean_iou": 0.113525390625,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.4541015625
+      }
+    },
+    {
+      "name": "italian_house_085_villa",
+      "accuracy": 0.45947265625,
+      "mean_iou": 0.1148681640625,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.45947265625
+      }
+    },
+    {
+      "name": "italian_house_100_villa",
+      "accuracy": 0.423828125,
+      "mean_iou": 0.10595703125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.423828125
+      }
+    },
+    {
+      "name": "italian_house_104_palazzo",
+      "accuracy": 0.44091796875,
+      "mean_iou": 0.1102294921875,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.44091796875
+      }
+    },
+    {
+      "name": "italian_house_112_farmhouse",
+      "accuracy": 0.455078125,
+      "mean_iou": 0.11376953125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.455078125
+      }
+    },
+    {
+      "name": "italian_house_119_palazzo",
+      "accuracy": 0.4375,
+      "mean_iou": 0.109375,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.4375
+      }
+    },
+    {
+      "name": "italian_house_120_townhouse",
+      "accuracy": 0.46533203125,
+      "mean_iou": 0.1163330078125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.46533203125
+      }
+    },
+    {
+      "name": "italian_house_127_villa",
+      "accuracy": 0.4501953125,
+      "mean_iou": 0.112548828125,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.4501953125
+      }
+    },
+    {
+      "name": "italian_house_137_villa",
+      "accuracy": 0.4091796875,
+      "mean_iou": 0.102294921875,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.4091796875
+      }
+    },
+    {
+      "name": "italian_house_138_villa",
+      "accuracy": 0.400390625,
+      "mean_iou": 0.10009765625,
+      "iou": {
+        "mur": 0.0,
+        "toit": 0.0,
+        "porte": 0.0,
+        "fenêtre": 0.400390625
+      }
+    }
+  ]
+}

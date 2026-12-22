@@ -1,0 +1,189 @@
+{
+  "model": "majorite",
+  "dataset": "simple",
+  "split": "test",
+  "clouds": 15,
+  "num_points": 2048,
+  "seed": 0,
+  "accuracy": 0.5071614583333334,
+  "mean_iou": 0.16905381944444445,
+  "iou": {
+    "mur": 0.5071614583333334,
+    "porte": 0.0,
+    "fenêtre": 0.0
+  },
+  "support": {
+    "mur": 15580,
+    "porte": 5693,
+    "fenêtre": 9447
+  },
+  "confusion_matrix": [
+    [
+      15580,
+      0,
+      0
+    ],
+    [
+      5693,
+      0,
+      0
+    ],
+    [
+      9447,
+      0,
+      0
+    ]
+  ],
+  "per_cloud": [
+    {
+      "name": "realistic_house_006_rectangle",
+      "accuracy": 0.4443359375,
+      "mean_iou": 0.14811197916666666,
+      "iou": {
+        "mur": 0.4443359375,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_014_square",
+      "accuracy": 0.4462890625,
+      "mean_iou": 0.14876302083333334,
+      "iou": {
+        "mur": 0.4462890625,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_022_L_shape",
+      "accuracy": 0.6640625,
+      "mean_iou": 0.22135416666666666,
+      "iou": {
+        "mur": 0.6640625,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_023_rectangle",
+      "accuracy": 0.4765625,
+      "mean_iou": 0.15885416666666666,
+      "iou": {
+        "mur": 0.4765625,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_028_U_shape",
+      "accuracy": 0.59375,
+      "mean_iou": 0.19791666666666666,
+      "iou": {
+        "mur": 0.59375,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_033_U_shape",
+      "accuracy": 0.49755859375,
+      "mean_iou": 0.16585286458333334,
+      "iou": {
+        "mur": 0.49755859375,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_035_U_shape",
+      "accuracy": 0.6728515625,
+      "mean_iou": 0.22428385416666666,
+      "iou": {
+        "mur": 0.6728515625,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_038_rectangle",
+      "accuracy": 0.3984375,
+      "mean_iou": 0.1328125,
+      "iou": {
+        "mur": 0.3984375,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_044_U_shape",
+      "accuracy": 0.57275390625,
+      "mean_iou": 0.19091796875,
+      "iou": {
+        "mur": 0.57275390625,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_055_L_shape",
+      "accuracy": 0.4775390625,
+      "mean_iou": 0.1591796875,
+      "iou": {
+        "mur": 0.4775390625,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_064_L_shape",
+      "accuracy": 0.6015625,
+      "mean_iou": 0.20052083333333334,
+      "iou": {
+        "mur": 0.6015625,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_068_L_shape",
+      "accuracy": 0.42333984375,
+      "mean_iou": 0.14111328125,
+      "iou": {
+        "mur": 0.42333984375,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_069_rectangle",
+      "accuracy": 0.50634765625,
+      "mean_iou": 0.16878255208333334,
+      "iou": {
+        "mur": 0.50634765625,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_077_L_shape",
+      "accuracy": 0.47705078125,
+      "mean_iou": 0.15901692708333334,
+      "iou": {
+        "mur": 0.47705078125,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    },
+    {
+      "name": "realistic_house_087_rectangle",
+      "accuracy": 0.35498046875,
+      "mean_iou": 0.11832682291666667,
+      "iou": {
+        "mur": 0.35498046875,
+        "porte": 0.0,
+        "fenêtre": 0.0
+      }
+    }
+  ]
+}
