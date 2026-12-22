@@ -46,3 +46,15 @@ def summarize(cm, class_names):
         },
         "confusion_matrix": np.asarray(cm).astype(int).tolist(),
     }
+
+
+def summarize_clouds(y_true, y_pred, class_names, names):
+    """``summarize`` sur tous les nuages réunis, plus le détail de chacun (``per_cloud``)."""
+    n = len(class_names)
+    matrices = [confusion_matrix(t, p, n) for t, p in zip(y_true, y_pred, strict=True)]
+    per_cloud = []
+    for name, cm in zip(names, matrices, strict=True):
+        summary = summarize(cm, class_names)
+        per_cloud.append({"name": name, **{k: summary[k] for k in ("accuracy", "mean_iou", "iou")}})
+    total = np.sum(matrices, axis=0) if matrices else np.zeros((n, n), dtype=np.int64)
+    return {**summarize(total, class_names), "per_cloud": per_cloud}

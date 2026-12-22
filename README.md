@@ -80,20 +80,49 @@ vertical, une mise à l'échelle (± 10 %) et un léger bruit.
 
 ## Résultats
 
-**Aucune métrique n'est publiée pour l'instant.** Les chiffres de la première
-version du README (« 85 à 95 % de précision ») ne venaient d'aucun script ni
-d'aucun modèle versionné : ils ont été retirés. Les métriques de la version
-actuelle seront produites par une seule commande, sur une machine avec GPU :
+Tous les scores sont mesurés sur les maisons de **test**, jamais vues à
+l'entraînement. Ce tableau est écrit par `scripts/results_table.py` à partir des
+fichiers `results/*/metrics.json` ; un test vérifie qu'il leur correspond.
+
+<!-- RESULTATS:DEBUT -->
+| Jeu | Méthode | Graines | Précision | mIoU | IoU par classe |
+|---|---|---|---|---|---|
+| `simple` | Classe majoritaire (référence) | — | 50,7 % | 0,169 | mur 0,507<br>porte 0,000<br>fenêtre 0,000 |
+| `simple` | Maison la plus proche (référence) | — | 61,5 % | 0,377 | mur 0,560<br>porte 0,287<br>fenêtre 0,282 |
+| `complexe` | Classe majoritaire (référence) | — | 44,3 % | 0,111 | mur 0,000<br>toit 0,000<br>porte 0,000<br>fenêtre 0,443 |
+| `complexe` | Maison la plus proche (référence) | — | 57,1 % | 0,495 | mur 0,398<br>toit 0,824<br>porte 0,464<br>fenêtre 0,293 |
+<!-- RESULTATS:FIN -->
+
+Les deux **références** n'apprennent rien : la première donne à tous les points la
+classe la plus fréquente de l'entraînement ; la seconde cherche la maison
+d'entraînement la plus ressemblante (distance de Chamfer) et recopie l'étiquette
+du point le plus proche. C'est le niveau que les réseaux doivent dépasser. Quand
+une ligne réunit plusieurs graines, elle donne la moyenne ± l'écart-type.
+
+**PointNet et PointNet++ ne sont pas encore évalués** : leurs entraînements
+demandent un GPU et n'ont pas encore été lancés. Une seule commande fait les 12
+(2 jeux × 2 modèles × 3 graines), les évalue et met le tableau à jour.
 
 ```bash
-bash scripts/benchmark.sh   # 4 entraînements (2 jeux x 2 modèles), puis évaluation sur le test
+bash scripts/benchmark.sh
+python -m maison3d.baselines   # les références seules, sur CPU
 ```
 
-Elle écrit pour chaque combinaison `runs/<jeu>-<modèle>/eval-test/metrics.json`
-(précision, IoU par classe, mIoU, matrice de confusion), les figures associées,
-et affiche le tableau Markdown à reporter ici (`scripts/results_table.py`).
+Les chiffres de la première version du README (« 85 à 95 % de précision ») ne
+venaient d'aucun script ni d'aucun modèle versionné : ils ont été retirés.
 
-**Première version (archive).** L'image ci-dessous vient du dossier
+### Limites
+
+- Les maisons sont **synthétiques**, sans bruit de capteur, sans occlusion et sans
+  mobilier : ces scores ne disent rien des performances sur de vrais relevés 3D.
+- Le test est petit : **15 maisons** (`simple`) et **29 maisons** (`complexe`).
+  Quelques maisons difficiles suffisent à déplacer les scores.
+- Entraînement et test viennent des mêmes générateurs : on mesure la
+  généralisation à de nouvelles maisons du même type, pas à un autre style.
+
+### Première version (archive)
+
+L'image ci-dessous vient du dossier
 `complexe/visualisation/matlab_results/` : un PointNet entraîné sur le jeu
 `complexe` lors du stage. Le script d'entraînement et les poids de ce modèle ne
 sont pas dans le dépôt ; elle n'est donc montrée qu'à titre qualitatif, sans
@@ -139,8 +168,9 @@ Le meilleur modèle (mIoU de validation) est enregistré dans
 python -m maison3d.evaluate --checkpoint runs/simple-pointnet2/best.pt --split test --gif
 ```
 
-Produit dans `runs/simple-pointnet2/eval-test/` : `metrics.json`,
-`confusion.png`, une figure vérité / prédiction / erreurs par maison et, avec
+Produit dans `runs/simple-pointnet2/eval-test/` : `metrics.json` (scores globaux
+et par maison), `predictions.npz` (points, vérité, prédictions), `confusion.png`,
+une figure vérité / prédiction / erreurs pour les premières maisons et, avec
 `--gif`, une animation. Le tirage des points est fixé par une graine : deux
 évaluations du même modèle donnent les mêmes chiffres.
 
@@ -189,8 +219,10 @@ maison3d/                 paquet Python
 ├── viz.py                figures et GIF
 ├── train.py              python -m maison3d.train
 ├── evaluate.py           python -m maison3d.evaluate
+├── baselines.py          python -m maison3d.baselines (références sans apprentissage)
 └── predict.py            python -m maison3d.predict
 data/                     jeux compacts simple.npz et complexe.npz
+results/                  metrics.json à l'origine du tableau de résultats
 scripts/                  export des données, figures du README, benchmark, tableau de résultats
 docs/images/              figures du README (python scripts/make_figures.py)
 notebooks/demo_colab.ipynb  démo Colab : entraînement, évaluation, prédictions
@@ -203,7 +235,7 @@ complexe/                 génération Blender, préparation et visualisation MA
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest        # 24 tests, quelques secondes sur CPU
+python -m pytest        # 30 tests, quelques secondes sur CPU
 ruff check maison3d scripts tests
 ```
 
