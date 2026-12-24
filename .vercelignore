@@ -1,0 +1,7 @@
+# Seule la page de demo/ est mise en ligne.
+/*
+!/demo
+!/vercel.json
+/demo/tests
+.env
+.env.*
