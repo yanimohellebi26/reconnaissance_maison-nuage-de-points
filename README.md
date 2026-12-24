@@ -4,8 +4,9 @@
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb)
 
-**Démo :** <https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb>
-(notebook Colab, rien à installer)
+**Démo : <https://maisons-3d.vercel.app>**. Huit maisons de test se démontent selon les réponses du
+réseau, à côté de la vérité. Pour entraîner soi-même le modèle :
+[notebook Colab](https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb).
 
 Segmentation sémantique **point par point** de maisons en 3D : à partir d'un nuage
 de points brut (coordonnées x, y, z uniquement, sans couleur ni image), le modèle
@@ -25,6 +26,12 @@ par apprentissage profond.
 colorés selon leur classe réelle (données d'entrée, pas une prédiction).*
 
 ## Démo sans installation
+
+[maisons-3d.vercel.app](https://maisons-3d.vercel.app) relit des prédictions calculées à l'avance
+(`results/complexe-*-graine0/predictions.npz`) ; aucun modèle ne tourne dans la page. Les huit
+maisons sont les deux premières de chaque type par ordre alphabétique, choisies sans regarder
+les scores. `python scripts/export_demo.py` refait ses données, et un test vérifie qu'elles
+correspondent à `results/`.
 
 Le notebook [`notebooks/demo_colab.ipynb`](notebooks/demo_colab.ipynb) s'ouvre
 dans Google Colab : il entraîne PointNet++ sur le GPU gratuit de Colab, évalue
@@ -89,8 +96,12 @@ fichiers `results/*/metrics.json` ; un test vérifie qu'il leur correspond.
 |---|---|---|---|---|---|
 | `simple` | Classe majoritaire (référence) | — | 50,7 % | 0,169 | mur 0,507<br>porte 0,000<br>fenêtre 0,000 |
 | `simple` | Maison la plus proche (référence) | — | 61,5 % | 0,377 | mur 0,560<br>porte 0,287<br>fenêtre 0,282 |
+| `simple` | PointNet | 3 | 61,6 ± 1,8 % | 0,413 ± 0,032 | mur 0,536 ± 0,016<br>porte 0,334 ± 0,073<br>fenêtre 0,369 ± 0,093 |
+| `simple` | PointNet++ | 3 | 92,1 ± 0,2 % | 0,848 ± 0,002 | mur 0,875 ± 0,009<br>porte 0,841 ± 0,006<br>fenêtre 0,830 ± 0,006 |
 | `complexe` | Classe majoritaire (référence) | — | 44,3 % | 0,111 | mur 0,000<br>toit 0,000<br>porte 0,000<br>fenêtre 0,443 |
 | `complexe` | Maison la plus proche (référence) | — | 57,1 % | 0,495 | mur 0,398<br>toit 0,824<br>porte 0,464<br>fenêtre 0,293 |
+| `complexe` | PointNet | 3 | 68,2 ± 1,7 % | 0,568 ± 0,008 | mur 0,376 ± 0,025<br>toit 0,921 ± 0,005<br>porte 0,398 ± 0,004<br>fenêtre 0,577 ± 0,036 |
+| `complexe` | PointNet++ | 3 | 88,3 ± 0,7 % | 0,822 ± 0,009 | mur 0,721 ± 0,021<br>toit 0,941 ± 0,002<br>porte 0,823 ± 0,007<br>fenêtre 0,804 ± 0,008 |
 <!-- RESULTATS:FIN -->
 
 Les deux **références** n'apprennent rien : la première donne à tous les points la
@@ -99,9 +110,15 @@ d'entraînement la plus ressemblante (distance de Chamfer) et recopie l'étiquet
 du point le plus proche. C'est le niveau que les réseaux doivent dépasser. Quand
 une ligne réunit plusieurs graines, elle donne la moyenne ± l'écart-type.
 
-**PointNet et PointNet++ ne sont pas encore évalués** : leurs entraînements
-demandent un GPU et n'ont pas encore été lancés. Une seule commande fait les 12
-(2 jeux × 2 modèles × 3 graines), les évalue et met le tableau à jour.
+**PointNet++ l'emporte nettement** : sur `complexe`, il classe 88,3 % des points contre 68,2 %
+pour PointNet, et ses trois entraînements s'écartent peu. PointNet dépasse à peine la maison la
+plus proche sur `simple` (61,6 ± 1,8 % contre 61,5 %). L'erreur dominante de PointNet++ est un
+point de mur rangé avec une fenêtre, que rien ne distingue par la couleur dans ce nuage.
+
+![Une maison de test : vérité terrain à gauche, prédiction de PointNet++ à droite](results/complexe-pointnet2-graine0/prediction.gif)
+
+Les 12 entraînements (2 jeux × 2 modèles × 3 graines, 100 époques) ont tourné sur un GPU
+NVIDIA L40S. Une commande les relance, les évalue et met le tableau à jour :
 
 ```bash
 bash scripts/benchmark.sh
@@ -222,7 +239,8 @@ maison3d/                 paquet Python
 ├── baselines.py          python -m maison3d.baselines (références sans apprentissage)
 └── predict.py            python -m maison3d.predict
 data/                     jeux compacts simple.npz et complexe.npz
-results/                  metrics.json à l'origine du tableau de résultats
+results/                  metrics.json à l'origine du tableau, prédictions sur les maisons de test
+demo/                     page statique qui relit les prédictions (maisons-3d.vercel.app)
 scripts/                  export des données, figures du README, benchmark, tableau de résultats
 docs/images/              figures du README (python scripts/make_figures.py)
 notebooks/demo_colab.ipynb  démo Colab : entraînement, évaluation, prédictions
@@ -235,7 +253,7 @@ complexe/                 génération Blender, préparation et visualisation MA
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest        # 30 tests, quelques secondes sur CPU
+python -m pytest        # 33 tests, quelques secondes sur CPU
 ruff check maison3d scripts tests
 ```
 

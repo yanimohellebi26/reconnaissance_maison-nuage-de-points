@@ -54,3 +54,6 @@ temp/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Vercel
+.vercel/
