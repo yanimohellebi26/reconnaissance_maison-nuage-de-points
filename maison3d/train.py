@@ -76,6 +76,8 @@ def train(args):
         shuffle=True,
         num_workers=args.workers,
         generator=generator,
+        # la normalisation par lot refuse un dernier lot d'une seule maison
+        drop_last=len(train_set) % args.batch_size == 1,
     )
     val_loader = DataLoader(val_set, batch_size=args.batch_size, num_workers=args.workers)
 
