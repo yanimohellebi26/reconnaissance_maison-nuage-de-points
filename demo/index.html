@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maisons démontées : segmentation de nuages de points avec PointNet++</title>
+  <meta name="description" content="PointNet++ reconnaît mur, toit, porte et fenêtre, point par point. Démontez huit maisons de test selon ses réponses et regardez ce qui part avec la mauvaise pièce.">
+  <meta property="og:title" content="Maisons démontées, point par point">
+  <meta property="og:description" content="Huit maisons de test démontées selon les réponses de PointNet++, à côté de la vérité.">
+  <meta property="og:image" content="https://maisons-3d.vercel.app/apercu.png">
+  <meta name="theme-color" content="#dce1dd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 12 16 2l13 10z' fill='%23a9503c'/%3E%3Cpath d='M6 16h20v14H6z' fill='%238b9190'/%3E%3Cpath d='M13 21h6v9h-6z' fill='%231f6b57'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Démonter une maison, point par point</h1>
+      <p class="lede">
+        Un réseau reçoit 2&nbsp;048 points sans couleur et dit de chacun s'il vient d'un mur, du toit, d'une
+        porte ou d'une fenêtre. Écartez les pièces&nbsp;: un point mal classé part avec la mauvaise.
+      </p>
+      <a class="code" href="https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points">Code sur GitHub</a>
+    </header>
+
+    <section class="stage" aria-label="La même maison, démontée selon la vérité et selon le réseau">
+      <figure>
+        <figcaption><h2>Vérité</h2></figcaption>
+        <canvas id="truth" role="img"></canvas>
+      </figure>
+      <figure>
+        <figcaption>
+          <h2>Prédiction</h2>
+          <div class="models" role="group" aria-label="Réseau">
+            <button type="button" data-model="pointnet2">PointNet++</button>
+            <button type="button" data-model="pointnet">PointNet</button>
+          </div>
+        </figcaption>
+        <canvas id="guess" role="img"></canvas>
+      </figure>
+
+      <div class="controls">
+        <label class="slider"><span>Écarter les pièces</span>
+          <input id="apart" type="range" min="0" max="100" value="100">
+        </label>
+        <label class="check"><input id="errors" type="checkbox"> Erreurs seules</label>
+        <button id="spin" type="button">Arrêter la rotation</button>
+      </div>
+    </section>
+
+    <section class="street" aria-label="Choisir une maison">
+      <div id="houses" role="group" aria-label="Huit maisons de test"></div>
+    </section>
+
+    <section class="reading">
+      <div>
+        <p class="score" aria-live="polite"><strong id="acc"></strong> <span id="acc-text"></span></p>
+        <table>
+          <thead><tr><th scope="col">Pièce</th><th scope="col">IoU ici</th><th scope="col">IoU sur les 29 maisons</th></tr></thead>
+          <tbody id="classes"></tbody>
+        </table>
+      </div>
+      <div class="notes">
+        <h2>Ce que montrent les erreurs</h2>
+        <p id="confusion"></p>
+        <p>
+          L'IoU compare les points rangés dans une pièce à ceux qui en viennent vraiment&nbsp;: 1 quand tout
+          concorde, 0 quand rien ne se recouvre.
+        </p>
+      </div>
+    </section>
+
+    <section class="bench">
+      <h2>Les scores sur les 29 maisons de test</h2>
+      <table>
+        <thead><tr><th scope="col">Méthode</th><th scope="col">Points justes</th><th scope="col">mIoU</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PointNet++, trois entraînements</th><td>88,3&nbsp;±&nbsp;0,7&nbsp;%</td><td>0,822&nbsp;±&nbsp;0,009</td></tr>
+          <tr><th scope="row">PointNet, trois entraînements</th><td>68,2&nbsp;±&nbsp;1,7&nbsp;%</td><td>0,568&nbsp;±&nbsp;0,008</td></tr>
+          <tr><th scope="row">Recopier la maison d'entraînement la plus proche</th><td>57,1 %</td><td>0,495</td></tr>
+          <tr><th scope="row">Répondre toujours «&nbsp;fenêtre&nbsp;»</th><td>44,3 %</td><td>0,111</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Les huit maisons affichées sont les deux premières de chaque type par ordre alphabétique, choisies sans
+        regarder leurs scores. Les réponses ont été calculées à l'avance par le premier des trois entraînements
+        de chaque réseau&nbsp;; la page les relit.
+      </p>
+      <p>
+        Ces maisons sont générées avec Blender&nbsp;: ni bruit de capteur, ni partie cachée, ni meuble. Les scores
+        ne disent rien de vrais relevés, et 29 maisons restent un petit test.
+      </p>
+      <p><a href="https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb">Entraîner PointNet++ soi-même dans Colab</a></p>
+    </section>
+  </main>
+  <noscript><p>Cette page a besoin de JavaScript pour dessiner les maisons.</p></noscript>
+</body>
+</html>

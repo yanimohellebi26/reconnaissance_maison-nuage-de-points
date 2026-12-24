@@ -1,0 +1,93 @@
+/* Maquette d'architecte : carton gris-vert, pièces de plâtre, tuile, bois peint et verre. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --board: #dce1dd;
+  --plate: #edf0ed;
+  --ink: #1c2624;
+  --ink-2: #46524f;
+  --line: #9eaaa5;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--board); color: var(--ink); font: 400 17px/1.5 "Schibsted Grotesk", system-ui, sans-serif; }
+main { max-width: 1320px; margin: 0 auto; padding: 24px 32px 48px; }
+h1, h2, p, figure { margin: 0; }
+h1 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
+h2 { font-size: 1.15rem; font-weight: 700; }
+a { color: inherit; text-underline-offset: 3px; }
+
+header { display: grid; grid-template-columns: 1fr auto; gap: 6px 32px; }
+.lede { grid-column: 1; max-width: 74ch; color: var(--ink-2); text-wrap: pretty; }
+.code { grid-area: 1 / 2; align-self: center; }
+
+.stage { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; background: var(--plate); }
+.stage figure + figure { border-left: 1px solid var(--line); }
+figcaption { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 6px 18px 0; }
+canvas { display: block; width: 100%; }
+.stage canvas { height: clamp(300px, 46vh, 520px); cursor: grab; touch-action: pan-y; }
+.stage canvas:active { cursor: grabbing; }
+
+.controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 8px 18px 14px; }
+.slider { display: flex; flex: 1 1 320px; align-items: center; gap: 14px; max-width: 560px; }
+.slider span { white-space: nowrap; }
+.slider input { flex: 1; min-width: 0; height: 44px; margin: 0; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.check input { width: 20px; height: 20px; margin: 0; }
+input { accent-color: var(--ink); }
+
+button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--ink); border-radius: 3px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+button:hover { background: #ffffff; }
+.models { display: flex; }
+.models button { border-radius: 3px 0 0 3px; }
+.models button + button { margin-left: -1px; border-radius: 0 3px 3px 0; }
+.models button[aria-pressed="true"] { background: var(--ink); color: #ffffff; }
+#spin { margin-left: auto; }
+:focus-visible { outline: 3px solid #1d5f96; outline-offset: 2px; }
+
+/* La rue : les huit maisons posées sur la même ligne de sol. */
+#houses { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 14px; }
+#houses button { display: grid; min-width: 0; padding: 0 4px 8px; border: 0; border-radius: 0; background: none; line-height: 1.3; text-align: center; }
+#houses canvas { height: 84px; border-bottom: 1px solid var(--line); }
+#houses b { margin-top: 7px; font-size: 0.94rem; font-weight: 600; }
+#houses span { color: var(--ink-2); font-size: 0.88rem; }
+#houses button[aria-pressed="true"] canvas { border-bottom: 4px solid var(--ink); }
+#houses button:hover { background: var(--plate); }
+
+.reading { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 64px; margin-top: 44px; }
+.score strong { display: block; font-size: 3rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
+table { width: 100%; margin-top: 18px; border-collapse: collapse; }
+th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; }
+thead th { color: var(--ink-2); font-size: 0.9rem; font-weight: 500; vertical-align: bottom; }
+tbody th { font-weight: 600; }
+th:not(:first-child), td { text-align: right; }
+th:last-child, td:last-child { padding-right: 0; }
+.swatch { display: inline-block; width: 14px; height: 14px; margin-right: 10px; border-radius: 50%; vertical-align: -1px; }
+.notes p, .bench p { max-width: 68ch; margin-top: 12px; }
+.bench { max-width: 820px; margin-top: 56px; }
+.bench h2, .notes h2 { font-size: 1.4rem; }
+
+@media (max-width: 860px) {
+  main { padding: 18px 16px 36px; }
+  body { font-size: 16px; }
+  header { grid-template-columns: 1fr; }
+  .code { grid-area: auto; justify-self: start; padding: 8px 0; }
+  .stage { margin-inline: -16px; }
+  figcaption { flex-wrap: wrap; align-content: flex-start; min-height: 92px; padding: 6px 10px 0; }
+  figcaption h2 { min-height: 32px; }
+  .stage figure:first-child figcaption { align-items: flex-start; }
+  .models { width: 100%; }
+  .models button { flex: 1; padding: 6px 2px; font-size: 0.86rem; }
+  .stage canvas { height: 230px; }
+  .controls { padding: 8px 16px 14px; }
+  .slider { flex-basis: 100%; }
+  .street { margin-inline: -16px; overflow-x: auto; }
+  #houses { width: 780px; padding-inline: 12px; }
+  .reading { grid-template-columns: 1fr; margin-top: 32px; }
+}
