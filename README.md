@@ -4,9 +4,9 @@
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb)
 
-> **In English.** Each point of a 3D house scan gets its class: wall, roof, door or window. PointNet and PointNet++ are trained on two sets of generated houses and compared with two simple references. On the harder set, PointNet++ reaches 0.822 ± 0.009 mIoU over three seeds, against 0.568 for PointNet and 0.495 for copying the closest training house. The houses are synthetic, so nothing here says how the model would do on a real scan. [Take eight test houses apart](https://maisons-3d.vercel.app).
+> **In English.** Each point of a 3D house scan gets its class: wall, roof, door or window. PointNet and PointNet++ are trained on two sets of generated houses and compared with two simple references. On the harder set, PointNet++ reaches 0.822 ± 0.009 mIoU over three seeds, against 0.568 for PointNet and 0.495 for copying the closest training house. The houses are synthetic, so nothing here says how the model would do on a real scan. [Take eight test houses apart](https://maisons-3d.vercel.app/en/).
 
-**Démo : <https://maisons-3d.vercel.app>**. Huit maisons de test se démontent selon les réponses du
+**Démo : <https://maisons-3d.vercel.app>** ([in English](https://maisons-3d.vercel.app/en/)). Huit maisons de test se démontent selon les réponses du
 réseau, à côté de la vérité. Pour entraîner soi-même le modèle :
 [notebook Colab](https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb).
 
@@ -242,7 +242,7 @@ maison3d/                 paquet Python
 └── predict.py            python -m maison3d.predict
 data/                     jeux compacts simple.npz et complexe.npz
 results/                  metrics.json à l'origine du tableau, prédictions sur les maisons de test
-demo/                     page statique qui relit les prédictions (maisons-3d.vercel.app)
+demo/                     page statique en français et en anglais (en/) qui relit les prédictions (maisons-3d.vercel.app)
 scripts/                  export des données, figures du README, benchmark, tableau de résultats
 docs/images/              figures du README (python scripts/make_figures.py)
 notebooks/demo_colab.ipynb  démo Colab : entraînement, évaluation, prédictions
@@ -255,7 +255,7 @@ complexe/                 génération Blender, préparation et visualisation MA
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest        # 33 tests, quelques secondes sur CPU
+python -m pytest        # 35 tests, quelques secondes sur CPU
 ruff check maison3d scripts tests
 ```
 

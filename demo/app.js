@@ -1,18 +1,46 @@
 // Relit les prédictions de results/ (voir scripts/export_demo.py) et démonte les maisons
 // selon la classe de chaque point : les vraies à gauche, celles du réseau à droite.
 const COLORS = { mur: "#868d8b", toit: "#a9503c", porte: "#1f6b57", "fenêtre": "#3b7eb0" };
-const ARTICLES = { mur: "du mur", toit: "du toit", porte: "d'une porte", "fenêtre": "d'une fenêtre" };
-const TYPES = { farmhouse: "Ferme", palazzo: "Palais", townhouse: "Maison de ville", villa: "Villa" };
+// Les classes gardent leur nom français dans maisons.json ; chaque page choisit ses mots par <html lang>.
+const WORDS = {
+  fr: {
+    types: { farmhouse: "Ferme", palazzo: "Palais", townhouse: "Maison de ville", villa: "Villa" },
+    parts: { mur: "Mur", toit: "Toit", porte: "Porte", "fenêtre": "Fenêtre" },
+    from: { mur: "du mur", toit: "du toit", porte: "d'une porte", "fenêtre": "d'une fenêtre" },
+    house: (type, number) => `${type} n° ${number}`,
+    score: (house, model, wrong, total) => `des points justes sur cette maison (${house}), avec ${model} : ${wrong} erreurs sur ${total}.`,
+    confusion: (count, from, to, model) => `L'erreur la plus fréquente ici : ${count} points ${from} rangés avec « ${to} ». Les points cerclés sont ceux que ${model} classe mal ; ils portent la couleur de la pièce qu'il a choisie.`,
+    truth: (house) => `${house}, points colorés selon leur vraie pièce.`,
+    guess: (model, score) => `La même maison selon ${model} : ${score} de points justes.`,
+    stop: "Arrêter la rotation",
+    spin: "Faire tourner",
+  },
+  en: {
+    types: { farmhouse: "Farmhouse", palazzo: "Palazzo", townhouse: "Townhouse", villa: "Villa" },
+    parts: { mur: "Wall", toit: "Roof", porte: "Door", "fenêtre": "Window" },
+    from: { mur: "wall", toit: "roof", porte: "door", "fenêtre": "window" },
+    house: (type, number) => `${type} ${number}`,
+    score: (house, model, wrong, total) => `of points correct on this house (${house}) with ${model}: ${wrong} errors out of ${total}.`,
+    confusion: (count, from, to, model) => `The most common error here: ${count} ${from} points labeled “${to}”. Circled points are the ones ${model} gets wrong; they take the color of the part it chose.`,
+    truth: (house) => `${house}, points colored by their true part.`,
+    guess: (model, score) => `The same house according to ${model}: ${score} of points correct.`,
+    stop: "Stop rotating",
+    spin: "Rotate",
+  },
+};
+const LANG = document.documentElement.lang === "en" ? "en" : "fr";
+const LOCALE = { fr: "fr-FR", en: "en-US" }[LANG];
+const T = WORDS[LANG];
 const TILT = 0.42;
 
 const $ = (id) => document.getElementById(id);
-const percent = (v) => new Intl.NumberFormat("fr-FR", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
-const ratio = (v) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+const percent = (v) => new Intl.NumberFormat(LOCALE, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
+const ratio = (v) => new Intl.NumberFormat(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const [data, raw] = await Promise.all([
-  fetch("maisons.json").then((r) => r.json()),
-  fetch("maisons.bin").then((r) => r.arrayBuffer()),
+  fetch("/maisons.json").then((r) => r.json()),
+  fetch("/maisons.bin").then((r) => r.arrayBuffer()),
 ]);
 const N = data.points;
 const houses = data.houses.map((house, h) => {
@@ -27,6 +55,9 @@ const houses = data.houses.map((house, h) => {
 });
 
 const state = { house: 0, model: data.models[0], apart: calm ? 1 : 0, errors: false, angle: 0.7, spin: !calm, drag: null };
+// Le lien vers l'autre langue emporte la maison et le réseau choisis : #3-pointnet.
+const [, wantedHouse, wantedModel] = location.hash.match(/^#(\d+)-(\w+)$/) ?? [];
+if (houses[wantedHouse - 1] && data.models.includes(wantedModel)) Object.assign(state, { house: wantedHouse - 1, model: wantedModel });
 
 /** Déplacement d'une pièce : le toit monte, les ouvertures s'écartent des murs. */
 function shift(name, x, y, k) {
@@ -97,21 +128,23 @@ function text() {
   const guess = house.guess[state.model];
   const score = house.models[state.model];
   const model = state.model === "pointnet2" ? "PointNet++" : "PointNet";
+  const name = T.house(T.types[house.type], house.number);
   const wrong = guess.reduce((n, g, i) => n + (g !== house.truth[i]), 0);
   $("acc").textContent = percent(score.accuracy);
-  $("acc-text").textContent = `des points justes sur cette maison (${TYPES[house.type].toLowerCase()} n° ${house.number}), avec ${model} : ${wrong} erreurs sur ${N.toLocaleString("fr-FR")}.`;
-  $("classes").replaceChildren(...data.classes.map((name) => {
+  $("acc-text").textContent = T.score(name.toLowerCase(), model, wrong, N.toLocaleString(LOCALE));
+  $("classes").replaceChildren(...data.classes.map((part) => {
     const row = document.createElement("tr");
-    row.innerHTML = `<th scope="row"><i class="swatch" style="background:${COLORS[name]}"></i>${name[0].toUpperCase()}${name.slice(1)}</th><td>${ratio(score.iou[name])}</td><td>${ratio(data.test[state.model].iou[name])}</td>`;
+    row.innerHTML = `<th scope="row"><i class="swatch" style="background:${COLORS[part]}"></i>${T.parts[part]}</th><td>${ratio(score.iou[part])}</td><td>${ratio(data.test[state.model].iou[part])}</td>`;
     return row;
   }));
   const pairs = {};
   guess.forEach((g, i) => { if (g !== house.truth[i]) pairs[`${house.truth[i]}-${g}`] = (pairs[`${house.truth[i]}-${g}`] ?? 0) + 1; });
   const [[pair, count]] = Object.entries(pairs).sort((a, b) => b[1] - a[1]);
   const [from, to] = pair.split("-").map((i) => data.classes[i]);
-  $("confusion").textContent = `L'erreur la plus fréquente ici : ${count} points ${ARTICLES[from]} rangés avec « ${to} ». Les points cerclés sont ceux que ${model} classe mal ; ils portent la couleur de la pièce qu'il a choisie.`;
-  $("truth").setAttribute("aria-label", `${TYPES[house.type]} n° ${house.number}, points colorés selon leur vraie pièce.`);
-  $("guess").setAttribute("aria-label", `La même maison selon ${model} : ${percent(score.accuracy)} de points justes.`);
+  $("confusion").textContent = T.confusion(count, T.from[from], T.parts[to].toLowerCase(), model);
+  $("truth").setAttribute("aria-label", T.truth(name));
+  $("guess").setAttribute("aria-label", T.guess(model, percent(score.accuracy)));
+  $("lang").hash = `${state.house + 1}-${state.model}`;
   document.querySelectorAll("[data-model]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.model === state.model));
   [...$("houses").children].forEach((b, i) => {
     b.setAttribute("aria-pressed", i === state.house);
@@ -122,7 +155,7 @@ function text() {
 houses.forEach((house, i) => {
   const button = document.createElement("button");
   button.type = "button";
-  button.innerHTML = `<canvas aria-hidden="true"></canvas><b>${TYPES[house.type]}</b><span></span>`;
+  button.innerHTML = `<canvas aria-hidden="true"></canvas><b>${T.types[house.type]}</b><span></span>`;
   button.addEventListener("click", () => { state.house = i; text(); frame(); });
   $("houses").append(button);
 });
@@ -132,7 +165,7 @@ document.querySelectorAll("[data-model]").forEach((b) => b.addEventListener("cli
 let opening = !calm;
 $("apart").addEventListener("input", (e) => { opening = false; state.apart = e.target.value / 100; frame(); });
 $("errors").addEventListener("change", (e) => { state.errors = e.target.checked; frame(); });
-const spinLabel = () => { $("spin").textContent = state.spin ? "Arrêter la rotation" : "Faire tourner"; };
+const spinLabel = () => { $("spin").textContent = state.spin ? T.stop : T.spin; };
 $("spin").addEventListener("click", () => { state.spin = !state.spin; spinLabel(); });
 for (const canvas of [$("truth"), $("guess")]) {
   canvas.addEventListener("pointerdown", (e) => { state.drag = { x: e.clientX, angle: state.angle }; canvas.setPointerCapture(e.pointerId); });

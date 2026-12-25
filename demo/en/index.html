@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Houses taken apart: point cloud segmentation with PointNet++</title>
+  <meta name="description" content="PointNet++ labels every point as wall, roof, door or window. Take eight test houses apart using its answers and see what leaves with the wrong part.">
+  <meta property="og:title" content="Houses taken apart, point by point">
+  <meta property="og:description" content="Eight test houses taken apart using PointNet++'s answers, next to the ground truth.">
+  <meta property="og:image" content="https://maisons-3d.vercel.app/en/preview.png">
+  <meta property="og:url" content="https://maisons-3d.vercel.app/en/">
+  <meta name="theme-color" content="#dce1dd">
+  <link rel="canonical" href="https://maisons-3d.vercel.app/en/">
+  <link rel="alternate" hreflang="fr" href="https://maisons-3d.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://maisons-3d.vercel.app/en/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 12 16 2l13 10z' fill='%23a9503c'/%3E%3Cpath d='M6 16h20v14H6z' fill='%238b9190'/%3E%3Cpath d='M13 21h6v9h-6z' fill='%231f6b57'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Take a house apart, point by point</h1>
+      <p class="lede">
+        A network receives 2,048 points with no color and says whether each one comes from a wall, the roof, a
+        door or a window. Pull the parts apart: a misclassified point leaves with the wrong one.
+      </p>
+      <nav class="links" aria-label="Language and code">
+        <a id="lang" href="/" hreflang="fr" lang="fr">Français</a>
+        <a href="https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points">Code on GitHub</a>
+      </nav>
+    </header>
+
+    <section class="stage" aria-label="The same house, taken apart by ground truth and by the network's answers">
+      <figure>
+        <figcaption><h2>Ground truth</h2></figcaption>
+        <canvas id="truth" role="img"></canvas>
+      </figure>
+      <figure>
+        <figcaption>
+          <h2>Prediction</h2>
+          <div class="models" role="group" aria-label="Network">
+            <button type="button" data-model="pointnet2">PointNet++</button>
+            <button type="button" data-model="pointnet">PointNet</button>
+          </div>
+        </figcaption>
+        <canvas id="guess" role="img"></canvas>
+      </figure>
+
+      <div class="controls">
+        <label class="slider"><span>Pull the parts apart</span>
+          <input id="apart" type="range" min="0" max="100" value="100">
+        </label>
+        <label class="check"><input id="errors" type="checkbox"> Errors only</label>
+        <button id="spin" type="button">Stop rotating</button>
+      </div>
+    </section>
+
+    <section class="street" aria-label="Choose a house">
+      <div id="houses" role="group" aria-label="Eight test houses"></div>
+    </section>
+
+    <section class="reading">
+      <div>
+        <p class="score" aria-live="polite"><strong id="acc"></strong> <span id="acc-text"></span></p>
+        <table>
+          <thead><tr><th scope="col">Part</th><th scope="col">IoU here</th><th scope="col">IoU on all 29 houses</th></tr></thead>
+          <tbody id="classes"></tbody>
+        </table>
+      </div>
+      <div class="notes">
+        <h2>What the errors show</h2>
+        <p id="confusion"></p>
+        <p>
+          IoU compares the points assigned to a part with the points that really come from it: 1 when they
+          match exactly, 0 when they have nothing in common.
+        </p>
+      </div>
+    </section>
+
+    <section class="bench">
+      <h2>Scores on the 29 test houses</h2>
+      <table>
+        <thead><tr><th scope="col">Method</th><th scope="col">Correct points</th><th scope="col">mIoU</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PointNet++, three training runs</th><td>88.3&nbsp;±&nbsp;0.7%</td><td>0.822&nbsp;±&nbsp;0.009</td></tr>
+          <tr><th scope="row">PointNet, three training runs</th><td>68.2&nbsp;±&nbsp;1.7%</td><td>0.568&nbsp;±&nbsp;0.008</td></tr>
+          <tr><th scope="row">Copying the closest training house</th><td>57.1%</td><td>0.495</td></tr>
+          <tr><th scope="row">Always answering “window”</th><td>44.3%</td><td>0.111</td></tr>
+        </tbody>
+      </table>
+      <p>
+        The eight houses shown are the first two of each type in alphabetical order, picked without looking at
+        their scores. The answers were computed in advance by the first of each network's three training runs;
+        this page replays them.
+      </p>
+      <p>
+        These houses are generated with Blender, with no sensor noise, hidden parts or furniture. The scores say
+        nothing about real scans, and 29 houses is a small test set.
+      </p>
+      <p><a href="https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb">Train PointNet++ yourself in Colab</a> (notebook in French)</p>
+    </section>
+  </main>
+  <noscript><p>This page needs JavaScript to draw the houses.</p></noscript>
+</body>
+</html>

@@ -8,11 +8,15 @@
   <meta property="og:title" content="Maisons démontées, point par point">
   <meta property="og:description" content="Huit maisons de test démontées selon les réponses de PointNet++, à côté de la vérité.">
   <meta property="og:image" content="https://maisons-3d.vercel.app/apercu.png">
+  <meta property="og:url" content="https://maisons-3d.vercel.app/">
   <meta name="theme-color" content="#dce1dd">
+  <link rel="canonical" href="https://maisons-3d.vercel.app/">
+  <link rel="alternate" hreflang="fr" href="https://maisons-3d.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://maisons-3d.vercel.app/en/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 12 16 2l13 10z' fill='%23a9503c'/%3E%3Cpath d='M6 16h20v14H6z' fill='%238b9190'/%3E%3Cpath d='M13 21h6v9h-6z' fill='%231f6b57'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
   <main>
@@ -22,7 +26,10 @@
         Un réseau reçoit 2&nbsp;048 points sans couleur et dit de chacun s'il vient d'un mur, du toit, d'une
         porte ou d'une fenêtre. Écartez les pièces&nbsp;: un point mal classé part avec la mauvaise.
       </p>
-      <a class="code" href="https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points">Code sur GitHub</a>
+      <nav class="links" aria-label="Langue et code">
+        <a id="lang" href="/en/" hreflang="en" lang="en">English</a>
+        <a href="https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points">Code sur GitHub</a>
+      </nav>
     </header>
 
     <section class="stage" aria-label="La même maison, démontée selon la vérité et selon le réseau">
