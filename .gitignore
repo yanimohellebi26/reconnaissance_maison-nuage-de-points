@@ -48,6 +48,7 @@ wandb/
 # Divers
 tmp/
 temp/
+.travail/
 .cache/
 .vscode/
 .idea/

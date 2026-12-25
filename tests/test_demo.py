@@ -2,6 +2,8 @@
 
 import importlib.util
 import json
+import re
+from html.parser import HTMLParser
 from pathlib import Path
 
 import numpy as np
@@ -34,3 +36,47 @@ def test_scores_shown_can_be_recomputed_from_the_points_shown():
         for m, model in enumerate(data["models"], start=1):
             accuracy = (labels[m] == labels[0]).mean()
             assert np.isclose(accuracy, house["models"][model]["accuracy"])
+
+
+class Page(HTMLParser):
+    """Balises, identifiants et cellules chiffrées d'une page."""
+
+    def __init__(self, path):
+        super().__init__()
+        self.tags, self.cells, self.lang = [], [], None
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.lang = attrs["lang"] if tag == "html" else self.lang
+        self.tags.append((tag, attrs.get("id"), attrs.get("class"), attrs.get("data-model")))
+        if tag == "td":
+            self.cells.append("")
+
+    def handle_data(self, text):
+        if self.tags and self.tags[-1][0] == "td" and self.cells and text.strip():
+            self.cells[-1] += text
+
+
+def numbers(text):
+    return re.findall(r"\d+\.\d+", text.replace(",", "."))
+
+
+def test_french_and_english_pages_have_the_same_structure_and_scores():
+    french, english = Page(ROOT / "demo/index.html"), Page(ROOT / "demo/en/index.html")
+    assert (french.lang, english.lang) == ("fr", "en")
+    assert french.tags == english.tags
+    scores = [numbers(cell) for cell in french.cells]
+    assert len(scores) == 8 and all(scores)
+    assert scores == [numbers(cell) for cell in english.cells]
+
+
+def test_scores_written_in_the_pages_are_those_of_the_readme_table():
+    """Le tableau du README est lui-même vérifié contre results/ (test_results.py)."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    rows = [line.split("|") for line in readme.splitlines() if line.startswith("| `complexe` |")]
+    table = {row[2].strip(): numbers(row[4]) + numbers(row[5]) for row in rows}
+    cells = [numbers(cell) for cell in Page(ROOT / "demo/index.html").cells]
+    shown = [cells[i] + cells[i + 1] for i in range(0, len(cells), 2)]
+    order = ["PointNet++", "PointNet", "Maison la plus proche (référence)"]
+    assert shown == [table[m] for m in [*order, "Classe majoritaire (référence)"]]
