@@ -4,7 +4,7 @@
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb)
 
-> **In English.** Each point of a 3D house scan gets its class: wall, roof, door or window. PointNet and PointNet++ are trained on two sets of generated houses and compared with two simple references. On the harder set, PointNet++ reaches 0.822 ± 0.009 mIoU over three seeds, against 0.568 for PointNet and 0.495 for copying the closest training house. The houses are synthetic, so nothing here says how the model would do on a real scan. [Take eight test houses apart](https://maisons-3d.vercel.app).
+> **In English.** Each point of a 3D house scan gets its class: wall, roof, door or window. PointNet and PointNet++ are trained on two sets of generated houses and compared with two simple references. On the harder set, PointNet++ reaches 0.822 ± 0.009 mIoU over three seeds, against 0.568 for PointNet and 0.495 for copying the closest training house. The houses are synthetic, so nothing here says how the model would do on a real scan. [Take eight test houses apart](https://maisons-3d.vercel.app/en/).
 
 **Démo : <https://maisons-3d.vercel.app>**. Huit maisons de test se démontent selon les réponses du
 réseau, à côté de la vérité. Pour entraîner soi-même le modèle :
